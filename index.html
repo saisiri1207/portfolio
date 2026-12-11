@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sai Siri Bandaru · Financial Analyst | FP&A</title>
+  <meta name="description" content="Financial Analyst with 7+ years in FP&A, forecasting, variance analysis & financial modeling. Open to Financial Analyst and FP&A roles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0e14;
+      --bg-card: #0f1419;
+      --border: #1e2a3a;
+      --text: #e6edf3;
+      --muted: #8b9cb3;
+      --accent: #7CFF00;
+      --accent-dim: rgba(124, 255, 0, 0.15);
+      --cyan: #00d4ff;
+      --orange: #ff9f43;
+      --red: #ff6b6b;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-sans: 'Inter', system-ui, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    html { scroll-behavior: smooth; }
+    
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Scanline overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.03) 2px,
+        rgba(0,0,0,0.03) 4px
+      );
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== HEADER / STATUS BAR ===== */
+    .status-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 14, 20, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .status-bar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .status-left { display: flex; gap: 16px; align-items: center; }
+    .status-dot {
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .nav-links { display: flex; gap: 20px; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ===== HERO ===== */
+    .hero {
+      padding: 80px 0 60px;
+      position: relative;
+    }
+    .hero-label {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero-role {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      color: var(--cyan);
+      margin-bottom: 28px;
+    }
+    .hero-desc {
+      max-width: 640px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 36px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 16px;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .metric-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .metric-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0a0e14;
+    }
+    .btn-primary:hover {
+      background: #9aff40;
+      box-shadow: 0 0 20px rgba(124, 255, 0, 0.3);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 70px 0;
+      border-top: 1px solid var(--border);
+    }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--accent);
+    }
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+    }
+    .section-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    /* ===== ABOUT ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 40px;
+      align-items: start;
+    }
+    @media (max-width: 800px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+    }
+    .about-text strong { color: var(--text); }
+    .about-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .stat-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .stat-item .label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .stat-item .value {
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+
+    /* ===== EXPERIENCE ===== */
+    .exp-list { display: flex; flex-direction: column; gap: 24px; }
+    .exp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      transition: border-color 0.2s;
+    }
+    .exp-card:hover { border-color: rgba(124, 255, 0, 0.4); }
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .exp-company {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .exp-role {
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+    .exp-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      text-align: right;
+    }
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .exp-bullets li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .exp-bullets li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-family: var(--font-mono);
+    }
+    .exp-bullets strong { color: var(--text); }
+
+    /* ===== PROJECTS ===== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+      transition: all 0.25s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .project-icon {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+    .project-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .project-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+    .project-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .project-metric {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--accent);
+    }
+    .project-link {
+      display: inline-block;
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .project-link:hover { color: var(--accent); }
+
+    /* ===== SKILLS ===== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .skill-group {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .skill-group h3 {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .skill-tag {
+      background: var(--accent-dim);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+
+    /* ===== EDUCATION ===== */
+    .edu-list { display: flex; flex-direction: column; gap: 16px; }
+    .edu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .edu-school {
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .edu-degree {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .edu-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      text-align: right;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 40px;
+      text-align: center;
+    }
+    .contact-box h2 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+    .contact-box p {
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto 28px;
+    }
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text);
+      text-decoration: none;
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    .contact-item:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      padding: 30px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Typing cursor */
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      height: 1.1em;
+      background: var(--accent);
+      margin-left: 4px;
+      animation: blink 1s step-end infinite;
+      vertical-align: text-bottom;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- STATUS BAR -->
+  <div class="status-bar">
+    <div class="container">
+      <div class="status-left">
+        <div class="status-dot"></div>
+        <span>SYS:ONLINE // PORTFOLIO v1.0 // FP&A_INTERFACE</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-label">
+        <span>→</span> FINANCIAL ANALYST · FP&A
+      </div>
+      <h1>SAI SIRI <span>BANDARU</span></h1>
+      <div class="hero-role">Financial Analyst · Forecasting · Variance · Modeling</div>
+      <p class="hero-desc">
+        7+ years across Financial Services, EdTech & Telecom. Currently driving FP&A and financial reporting at PNC. 
+        Excel, SQL, Python, Power BI + generative AI - every number validated against source.
+      </p>
+
+      <div class="metrics">
+        <div class="metric-card">
+          <div class="metric-value">85%→92%</div>
+          <div class="metric-label">Forecast Accuracy</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">8%→5%</div>
+          <div class="metric-label">Budget Variance</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">$450K</div>
+          <div class="metric-label">Potential Savings</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">$1.2M</div>
+          <div class="metric-label">Revenue Leakage Found</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">60%</div>
+          <div class="metric-label">Less Manual Time</div>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <a href="#contact" class="btn btn-primary">Get in Touch</a>
+        <a href="https://github.com/saisiri1207" target="_blank" class="btn btn-ghost">View GitHub →</a>
+        <a href="https://linkedin.com/in/saisiri1207" target="_blank" class="btn btn-ghost">LinkedIn</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2 class="section-title">About Me</h2>
+        <span class="section-code">// SIGNAL_DECODE</span>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I turn financial data into decisions. At <strong>PNC Financial Services</strong> I own revenue forecasting, 
+            budget variance, and reporting automation for operations finance. Before that I built forecasting and 
+            conversion models in EdTech and uncovered revenue leakage in telecom.
+          </p>
+          <p>
+            My edge is combining classic FP&A rigor (three-statement models, variance bridges, reconciliation controls) 
+            with modern tools - SQL pipelines, Power BI, Python, and carefully validated generative AI for commentary 
+            and scenario work.
+          </p>
+          <p>
+            Open to <strong>Financial Analyst</strong>, <strong>FP&A</strong>, and <strong>Finance Business Partner</strong> roles.
+          </p>
+        </div>
+        <div class="about-stats">
+          <div class="stat-item">
+            <div class="label">Experience</div>
+            <div class="value">7+ Years</div>
+          </div>
+          <div class="stat-item">
+            <div class="label">Education</div>
+            <div class="value">MS Business Analytics</div>
+          </div>
+          <div class="stat-item">
+            <div class="label">Honor Society</div>
+            <div class="value">Beta Gamma Sigma</div>
+          </div>
+          <div class="stat-item">
+            <div class="label">Status</div>
+            <div class="value">Open to Opportunities</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2 class="section-title">Work Experience</h2>
+        <span class="section-code">// MISSION_LOG</span>
+      </div>
+      <div class="exp-list">
+        <!-- PNC -->
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-company">[PNC_FINANCIAL_SERVICES]</div>
+              <div class="exp-role">Financial Analyst - FP&A & Financial Reporting</div>
+            </div>
+            <div class="exp-meta">
+              Jun 2025 – Present<br/>
+              Cleveland, OH (Remote)
+            </div>
+          </div>
+          <ul class="exp-bullets">
+            <li>Raised revenue forecast accuracy from <strong>85% → 92%</strong> using transaction volume, fee income & seasonal trends</li>
+            <li>Reduced monthly budget variance from <strong>8% → 5%</strong> across departments and cost centers</li>
+            <li>Identified <strong>$450K</strong> potential annual savings via vendor, processing fee & spend reviews</li>
+            <li>SQL reconciliation of transactions vs GL cut unresolved exceptions <strong>30%</strong>; automation cut report prep <strong>60%</strong></li>
+          </ul>
+        </div>
+
+        <!-- upGrad -->
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-company">[UPGRAD]</div>
+              <div class="exp-role">Financial Analyst</div>
+            </div>
+            <div class="exp-meta">
+              Apr 2022 – Jul 2023<br/>
+              Hyderabad, India
+            </div>
+          </div>
+          <ul class="exp-bullets">
+            <li>Improved enrollment forecast accuracy from <strong>80% → 90%</strong>; lifted lead-to-enrollment conversion <strong>8% → 10%</strong> across 100K prospects</li>
+            <li>Reduced cost per enrolled student <strong>15%</strong> by joining ad spend, CRM and enrollment data in SQL</li>
+          </ul>
+        </div>
+
+        <!-- BYJU'S -->
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-company">[BYJU'S]</div>
+              <div class="exp-role">Sales Analyst</div>
+            </div>
+            <div class="exp-meta">
+              Aug 2020 – Mar 2022<br/>
+              Vijayawada, India
+            </div>
+          </div>
+          <ul class="exp-bullets">
+            <li>Drove campaign-attributed revenue <strong>+12%</strong> and counselor productivity <strong>+20%</strong></li>
+            <li>Automated SQL + Power BI reporting - cut weekly prep from <strong>10 hours → 3 hours</strong></li>
+          </ul>
+        </div>
+
+        <!-- BSNL -->
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-company">[BSNL]</div>
+              <div class="exp-role">Data Analyst</div>
+            </div>
+            <div class="exp-meta">
+              Sep 2018 – Aug 2019<br/>
+              Hyderabad, India
+            </div>
+          </div>
+          <ul class="exp-bullets">
+            <li>Usage vs billing reconciliation uncovered <strong>$1.2M</strong> potential annual revenue leakage</li>
+            <li>Reduced monthly churn from <strong>2.8% → 2.4%</strong> across 500K subscribers; improved Python forecasts <strong>82% → 90%</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2 class="section-title">Selected Projects</h2>
+        <span class="section-code">// DEPLOYED_SYSTEMS</span>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-icon">📊</div>
+          <div class="project-title">Three Statement Model</div>
+          <div class="project-tag">Financial Modeling</div>
+          <div class="project-desc">Fully linked Income Statement, Balance Sheet & Cash Flow. Every shock test keeps the balance check at zero.</div>
+          <div class="project-metric">Balance check = 0</div>
+          <a href="https://github.com/saisiri1207/three-statement-model" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon">📉</div>
+          <div class="project-title">GL Variance Analysis</div>
+          <div class="project-tag">Variance Analysis</div>
+          <div class="project-desc">Traced operating income 1.8% below budget to Marketing (+15.8%) and Travel (+27.0%).</div>
+          <div class="project-metric">Root-cause ready</div>
+          <a href="https://github.com/saisiri1207/northline-gl-variance" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon">📈</div>
+          <div class="project-title">Sales Power BI Dashboard</div>
+          <div class="project-tag">Management Reporting</div>
+          <div class="project-desc">$4.0M sales across 4,000 transactions with MTD and same-period-last-year views.</div>
+          <div class="project-metric">+19.8% YoY</div>
+          <a href="https://github.com/saisiri1207/northline-sales-powerbi-dashboard" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon">🏦</div>
+          <div class="project-title">Bank Peer Benchmarking</div>
+          <div class="project-tag">Real FDIC Data</div>
+          <div class="project-desc">PNC vs 7 regional peers. Leads on ROE (12.6%) but ranks 5th of 8 on efficiency ratio.</div>
+          <div class="project-metric">ROE 12.6%</div>
+          <a href="https://github.com/saisiri1207/bank-peer-benchmarking" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon">📑</div>
+          <div class="project-title">SEC 10-K Peer Analysis</div>
+          <div class="project-tag">Real SEC EDGAR</div>
+          <div class="project-desc">Five consumer products companies compared on growth, margin and cash conversion cycle.</div>
+          <div class="project-metric">P&G Op. Margin 22.7%</div>
+          <a href="https://github.com/saisiri1207/sec-10k-financial-analysis" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon">✅</div>
+          <div class="project-title">Account Reconciliation</div>
+          <div class="project-tag">Controls & Close</div>
+          <div class="project-desc">Bank vs GL rules that flag duplicates and missing postings. Open exceptions cut dramatically.</div>
+          <div class="project-metric">Exceptions ↓67.9%</div>
+          <a href="https://github.com/saisiri1207/northline-account-reconciliation" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+      </div>
+      <p style="margin-top: 28px; font-size: 0.9rem; color: var(--muted); font-family: var(--font-mono);">
+        + 15 more projects (forecasting, vendor spend, DCF, ARR bridge, AI variance commentary…) on 
+        <a href="https://github.com/saisiri1207" target="_blank" style="color: var(--accent);">GitHub</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2 class="section-title">Core Systems</h2>
+        <span class="section-code">// SKILL_MATRIX</span>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Financial Analysis</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Forecasting</span>
+            <span class="skill-tag">Variance Analysis</span>
+            <span class="skill-tag">Budgeting</span>
+            <span class="skill-tag">Financial Modeling</span>
+            <span class="skill-tag">Three-Statement</span>
+            <span class="skill-tag">P&L / BS / CF</span>
+            <span class="skill-tag">Cost Optimization</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Accounting & Controls</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">General Ledger</span>
+            <span class="skill-tag">Account Reconciliation</span>
+            <span class="skill-tag">Revenue Assurance</span>
+            <span class="skill-tag">Month-End Close</span>
+            <span class="skill-tag">Management Reporting</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Tools & Tech</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Excel / Advanced</span>
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Power BI</span>
+            <span class="skill-tag">DAX</span>
+            <span class="skill-tag">Generative AI</span>
+            <span class="skill-tag">Tableau</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Domain</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">FP&A</span>
+            <span class="skill-tag">Ops Finance</span>
+            <span class="skill-tag">Banking / FS</span>
+            <span class="skill-tag">EdTech</span>
+            <span class="skill-tag">Telecom</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2 class="section-title">Education</h2>
+        <span class="section-code">// CREDENTIALS</span>
+      </div>
+      <div class="edu-list">
+        <div class="edu-card">
+          <div>
+            <div class="edu-school">University of New Haven</div>
+            <div class="edu-degree">M.S. Business Analytics · Beta Gamma Sigma</div>
+          </div>
+          <div class="edu-meta">2023 – 2025</div>
+        </div>
+        <div class="edu-card">
+          <div>
+            <div class="edu-school">JNTU Kakinada</div>
+            <div class="edu-degree">MBA, Accounting & Finance</div>
+          </div>
+          <div class="edu-meta">2018 – 2020</div>
+        </div>
+        <div class="edu-card">
+          <div>
+            <div class="edu-school">Acharya Nagarjuna University</div>
+            <div class="edu-degree">Bachelor's, Accounting & Finance</div>
+          </div>
+          <div class="edu-meta">2015 – 2018</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2 class="section-title">Let's Connect</h2>
+        <span class="section-code">// OPEN_CHANNEL</span>
+      </div>
+      <div class="contact-box">
+        <h2>Open to Financial Analyst & FP&A roles</h2>
+        <p>
+          Looking for full-time, contract, or CTH opportunities in the US. 
+          Prefer CT / hybrid NYC or remote. Happy to relocate for the right role.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:bandarusaisiri1207@gmail.com" class="contact-item">✉  bandarusaisiri1207@gmail.com</a>
+          <a href="https://linkedin.com/in/saisiri1207" target="_blank" class="contact-item">⬡  LinkedIn</a>
+          <a href="https://github.com/saisiri1207" target="_blank" class="contact-item">⌥  GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      SYS:READY // SAI SIRI BANDARU // 2026
+    </div>
+  </footer>
+
+  <script>
+    // Subtle typing effect on load for the role line (optional polish)
+    const role = document.querySelector('.hero-role');
+    if (role) {
+      const text = role.textContent;
+      role.textContent = '';
+      let i = 0;
+      const type = () => {
+        if (i < text.length) {
+          role.textContent += text.charAt(i);
+          i++;
+          setTimeout(type, 28);
+        }
+      };
+      setTimeout(type, 400);
+    }
+  </script>
+</body>
+</html>
